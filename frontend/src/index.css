@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom font-weight shorthands (Tailwind v3 uses named weights) ── */
+@layer utilities {
+  .font-300 { font-weight: 300; }
+  .font-400 { font-weight: 400; }
+  .font-500 { font-weight: 500; }
+  .font-600 { font-weight: 600; }
+  .font-700 { font-weight: 700; }
+  .font-800 { font-weight: 800; }
+  .font-900 { font-weight: 900; }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-void text-white font-body antialiased;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  :root {
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background: rgba(255, 107, 43, 0.3);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-display font-600 text-sm tracking-wide transition-all duration-200;
+    background: linear-gradient(135deg, var(--glow-color, #ff6b2b) 0%, rgba(255, 107, 43, 0.8) 100%);
+    color: white;
+    box-shadow: 0 0 24px rgba(255, 107, 43, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 36px rgba(255, 107, 43, 0.55);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-display font-500 text-sm border border-border text-soft transition-all duration-200;
+  }
+
+  .btn-ghost:hover {
+    @apply border-glow text-white bg-white/5;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(255, 107, 43, 0.3), 0 0 20px rgba(255, 107, 43, 0.1);
+  }
+
+  .input-field {
+    @apply w-full bg-card border border-border rounded-xl px-4 py-3 text-white placeholder-muted transition-all duration-200 outline-none font-body text-sm;
+  }
+
+  .input-field:focus {
+    @apply border-glow;
+    box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.08);
+  }
+
+  .avatar-ring {
+    box-shadow: 0 0 0 2px rgba(255, 107, 43, 0.5);
+  }
+
+  .online-dot::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 2px solid #080810;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  }
+
+  .message-bubble-sent {
+    background: linear-gradient(135deg, var(--glow-color, #ff6b2b) 0%, rgba(255, 107, 43, 0.8) 100%);
+    @apply rounded-2xl rounded-br-sm px-4 py-2.5 text-white text-sm;
+    box-shadow: 0 4px 16px rgba(255, 107, 43, 0.25);
+  }
+
+  .message-bubble-received {
+    @apply bg-card border border-border rounded-2xl rounded-bl-sm px-4 py-2.5 text-white text-sm;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .dot-bg {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Custom animations */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+.typing-dot:nth-child(1) { animation: typing-dot 1.4s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation: typing-dot 1.4s ease-in-out 0.2s infinite; }
+.typing-dot:nth-child(3) { animation: typing-dot 1.4s ease-in-out 0.4s infinite; }
+
+/* Orb glow effects */
+.orb-orange {
+  background: radial-gradient(circle, rgba(255, 107, 43, 0.15) 0%, transparent 70%);
+}
+
+.orb-cyan {
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.1) 0%, transparent 70%);
+}
+
+.orb-purple {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+}
+
+/* Shimmer loading */
+.shimmer-bg {
+  background: linear-gradient(90deg, #1a1a28 25%, #252535 50%, #1a1a28 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
